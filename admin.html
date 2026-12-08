@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#293b32" />
+    <title>Store admin — Thread & Timber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-page">
+    <header class="admin-topbar"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>THREAD <em>&</em> TIMBER</span></a><div class="admin-top-actions"><span class="admin-user"><span class="user-avatar">A</span> Store admin</span><a class="button outline" href="index.html">← View storefront</a></div></header>
+    <div class="admin-layout">
+      <aside class="admin-sidebar"><p class="sidebar-label">WORKSPACE</p><a class="sidebar-link selected" href="#overview">▦ &nbsp; Overview</a><a class="sidebar-link" href="#inventory">□ &nbsp; Products & inventory</a><a class="sidebar-link" href="#orders">▤ &nbsp; Orders</a><div class="sidebar-note"><strong>Store setup</strong><p>This dashboard is a local prototype. Secure it with admin sign-in and a server before going live.</p></div></aside>
+      <main class="admin-main" id="overview">
+        <div class="admin-heading"><div><p class="eyebrow">STORE CONTROL · INDIA</p><h1>Good morning.</h1><p class="muted">Here's what's happening with your store.</p></div><button class="button dark" id="add-product">+ Add product</button></div>
+        <div class="dashboard-stats" id="stats"></div>
+        <section class="admin-panel" id="orders"><div class="panel-title"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent orders</h2></div><span class="panel-caption">Sample orders</span></div><div class="table-scroll"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>PAYMENT</th><th>STATUS</th></tr></thead><tbody id="orders-table"></tbody></table></div></section>
+        <section class="admin-panel" id="inventory"><div class="panel-title"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products & inventory</h2></div><span class="panel-caption" id="inventory-count"></span></div><div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>SELLING PRICE</th><th>STOCK</th><th>STOCK STATUS</th><th></th></tr></thead><tbody id="inventory-list"></tbody></table></div><p class="inventory-footnote">Changes made here are saved in this browser only until a database is connected.</p></section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <div class="modal-wrap" id="product-modal"><div class="modal"><button class="close" id="close-product-modal" aria-label="Close product form">×</button><p class="eyebrow">CATALOGUE</p><h2>Add a product</h2><form id="product-form"><label>Product name<input required name="name" placeholder="e.g. Handwoven Cotton Kurta" /></label><label>Category<select name="category"><option>Clothing</option><option>Accessories</option><option>Home</option></select></label><div class="form-row"><label>Selling price (₹)<input required type="number" min="1" name="price" /></label><label>Stock quantity<input required type="number" min="0" name="stock" /></label></div><label>Image URL<input name="image" placeholder="https://..." /></label><button class="button dark full" type="submit">Save product</button></form></div></div>
+    <script src="admin.js"></script>
+  </body>
+</html>
