@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f2ec" />
-    <meta name="description" content="Shop thoughtfully picked clothing, accessories and home finds from independent Indian stores." />
+    <meta name="description" content="Shop clothes, accessories and home finds from independent Indian stores. Pay securely online or choose cash on delivery." />
     <title>Thread & Timber — Finds from stores across India</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,32 +14,32 @@
     <link rel="stylesheet" href="storefront.css" />
   </head>
   <body>
-    <div class="announcement"><span>Independent Indian stores, thoughtfully brought together</span><span class="announcement-note">Prices in INR · UPI checkout</span></div>
+    <div class="announcement"><span>Independent Indian stores, thoughtfully brought together</span><span class="announcement-note">Free delivery on orders over ₹2,000 · UPI & COD</span></div>
     <div id="toast" class="toast" role="status"></div>
     <header class="site-header">
       <a class="brand" href="#shop" aria-label="Thread and Timber home"><span class="brand-mark">T</span><span>THREAD <em>&</em> TIMBER</span></a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="#collection">Shop all</a><a href="#story">Our story</a><a href="admin.html">Admin login</a></nav>
+      <nav class="main-nav" aria-label="Main navigation"><a href="#collection">Shop</a><a href="#story">Our story</a><a href="admin.html">Admin</a></nav>
       <button class="cart-button" id="cart-button" aria-label="Open shopping bag">Bag <span id="cart-count">0</span></button>
     </header>
 
     <main>
       <section class="hero" id="shop">
-        <div class="hero-copy"><p class="eyebrow">A LITTLE BIT OF INDIA, PICKED FOR YOU</p><h1>Good things,<br /><i>from close by.</i></h1><p class="hero-text">Clothes, accessories and everyday objects from independent stores and makers across India. Chosen in small batches, priced fairly and sent straight to your door.</p><a class="button dark" href="#collection">Shop the collection <span>↘</span></a><p class="hero-trust">Independent shops &nbsp;·&nbsp; Prices in ₹ &nbsp;·&nbsp; UPI checkout</p></div>
+        <div class="hero-copy"><p class="eyebrow">A LITTLE BIT OF INDIA, PICKED FOR YOU</p><h1>Good things,<br /><i>from close by.</i></h1><p class="hero-text">Clothes, accessories and everyday objects from independent stores and makers across India. Chosen in small batches, priced fairly and sent straight to your door.</p><a class="button dark" href="#collection">Shop the collection <span>↘</span></a><p class="hero-trust">Independent shops &nbsp;·&nbsp; Prices in ₹ &nbsp;·&nbsp; UPI or cash on delivery</p></div>
         <div class="hero-art"><div class="sun"></div><div class="hanger">T&T</div><div class="hero-note">THE INDIA EDIT<br /><strong>GOOD FINDS, ALWAYS</strong></div><span class="hero-stamp">NAMASTE<br />✳</span></div>
       </section>
 
-      <section class="ad-feature" aria-labelledby="ad-title"><div class="ad-image"><span class="ad-seal">LOCAL<br />LOVE</span><span class="ad-image-caption">MADE WITH CARE · FOUND WITH LOVE</span></div><div class="ad-copy"><p class="eyebrow">FEATURED STORE · PARTNER SPOTLIGHT</p><h2 id="ad-title">A little more local.<br /><i>A lot more you.</i></h2><p>Meet the independent shops and makers behind your next favourite find. Explore this month's edit of clothing, accessories and home pieces selected from stores across India.</p><a class="text-link" href="#collection">Browse the collection <span>→</span></a><span class="ad-label">PARTNER FEATURE</span></div></section>
-
       <section class="collection section" id="collection"><div class="section-heading"><div><p class="eyebrow">THE LOCAL EDIT</p><h2>Picked for everyday.</h2></div><p class="muted">A rotating mix of clothes, accessories and useful things from independent Indian stores.</p></div><div class="toolbar"><div class="filters" id="filters"></div><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><div class="product-grid" id="product-grid"></div></section>
+
+      <section class="ad-feature" aria-labelledby="ad-title"><div class="ad-image"><span class="ad-seal">LOCAL<br />LOVE</span><span class="ad-image-caption">MADE WITH CARE · FOUND WITH LOVE</span></div><div class="ad-copy"><p class="eyebrow">THIS WEEK'S STORE PICK</p><h2 id="ad-title">A little more local.<br /><i>A lot more you.</i></h2><p>Meet the independent shops and makers behind the pieces in our collection. New finds, selected in small batches.</p><a class="text-link" href="#collection">See what's in store <span>→</span></a></div></section>
 
       <section class="story section" id="story"><div class="story-image"><span>MADE TO<br /><i>be kept.</i></span></div><div class="story-copy"><p class="eyebrow">WHY WE DO IT</p><h2>From a friend's store to your front door.</h2><p>We work with small stores and independent makers to give well-made pieces a wider life. We pick each item ourselves and pack every order with care.</p><a href="mailto:hello@threadandtimber.store" class="text-link">Get in touch <span>→</span></a></div></section>
     </main>
 
     <footer class="site-footer"><a class="brand" href="#shop"><span class="brand-mark">T</span><span>THREAD <em>&</em> TIMBER</span></a><p>Good finds from independent stores across India.</p><span>© Thread & Timber · All prices in INR</span></footer>
 
-    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag"><div class="drawer-head"><h2>Your bag</h2><button class="close" id="close-cart" aria-label="Close bag">×</button></div><div id="cart-items"></div><div class="cart-footer"><div class="total-row"><span>Subtotal</span><strong id="cart-total">₹0</strong></div><p class="small muted">Shipping calculated at checkout.</p><button class="button dark full" id="checkout-button">Continue to UPI payment <span>→</span></button></div></aside><div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag"><div class="drawer-head"><h2>Your bag</h2><button class="close" id="close-cart" aria-label="Close bag">×</button></div><div id="cart-items"></div><div class="cart-footer"><div class="total-row"><span>Subtotal</span><strong id="cart-total">₹0</strong></div><p class="small muted">Choose secure UPI or cash on delivery at checkout.</p><button class="button dark full" id="checkout-button">Continue to checkout <span>→</span></button></div></aside><div class="overlay" id="overlay"></div>
 
-    <div class="modal-wrap" id="checkout-modal"><div class="modal"><button class="close" id="close-modal" aria-label="Close checkout">×</button><div id="checkout-content"></div></div></div>
+    <div class="modal-wrap" id="checkout-modal"><div class="modal checkout-modal"><button class="close" id="close-modal" aria-label="Close checkout">×</button><div id="checkout-content"></div></div></div>
     <script src="payment-config.js"></script>
     <script src="app.js"></script>
   </body>
