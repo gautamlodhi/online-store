@@ -1,51 +1,39 @@
-# Thread & Timber
+# TheLodhi
 
-An Indian retail storefront prototype with a customer shop, cart, COD checkout, Razorpay UPI checkout and an admin order view. UPI orders are only marked as paid after the payment provider confirms the captured amount and currency, either through server-side verification or a signed webhook.
+A small Indian marketplace storefront with UPI checkout, COD, coupons, PIN-assisted delivery, customer profile, and a private admin dashboard.
 
-## Run locally
+## Run
 
-Requires Node.js 18 or newer (built-in `fetch`; no package install required).
+Node.js 18+ required. The server uses built-in modules and `fetch`.
 
 ```bash
 node server.js
-# open http://localhost:4173
+# http://localhost:4173
 ```
 
-The server stores order records in `data/orders.json`, uses `products.json` as the trusted product/price source, and keeps editable categories in `categories.json`. Keep a persistent disk or move orders to a production database before deployment; JSON storage is for this small single-process prototype.
+## Payments (Razorpay)
 
-## UPI payments
+Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET` as server environment variables. Set `ADMIN_TOKEN` to a long random secret as well. Never put secrets in frontend files. Configure a Razorpay webhook at `/api/webhooks/razorpay` for `payment.captured`.
 
-1. Create a Razorpay merchant account and enable UPI.
-2. Set credentials on the server (never put the secret in browser code):
+The site never treats opening UPI, closing checkout, or a browser callback alone as proof of payment. The server verifies the Razorpay signature and fetches the payment to check captured status, amount and INR currency; signed webhooks reconcile customers who leave checkout. Pending checkouts can be cancelled. A captured payment cannot be cancelled by the customer UI; contact the store to request a refund. Keep production webhook secrets private.
 
-```bash
-export RAZORPAY_KEY_ID=rzp_live_your_key_id
-export RAZORPAY_KEY_SECRET=your_server_side_key_secret
-export RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
-export ADMIN_TOKEN='use-a-long-random-private-token'
-node server.js
-```
+## Coupons and delivery
 
-3. Configure `https://your-domain.example/api/webhooks/razorpay` in the Razorpay dashboard for the `payment.captured` event, using the same webhook secret.
-4. Test UPI checkout on your production HTTPS domain before taking live orders.
+Server-side coupon codes: `WELCOME10` (10% off, up to ₹250, minimum cart ₹499) and `THELO DHI` (₹100 off, minimum cart ₹999). Coupon eligibility and totals are recalculated by the server for every order. Delivery is ₹79 below ₹2,000 and free above it. Edit `COUPONS`, `SHIPPING_FEE`, and `FREE_SHIPPING_MINIMUM` in `server.js` to update these demo policies.
 
-The provider checkout opens its supported UPI options automatically. The server creates a Razorpay order for the amount calculated from the server catalogue. The browser callback is not trusted by itself: the server checks the Razorpay signature and fetches the payment to ensure it is captured for the expected amount and INR currency. A signed `payment.captured` webhook provides automatic reconciliation if the customer leaves checkout before returning. Orders remain pending until one of these checks confirms payment. This requires valid Razorpay credentials and webhook configuration; a static HTML preview cannot accept or verify payments.
+Customers may type a PIN code or request browser location permission to try filling it. Location-based postcode lookup is approximate; customers must verify the PIN. This does not confirm courier serviceability.
 
-## Delivery PIN and shipping
+## Admin dashboard and categories
 
-At checkout, the customer can enter a six-digit Indian PIN code or explicitly choose **Use my location**. The browser then requests geolocation permission and attempts a reverse lookup through OpenStreetMap Nominatim to prefill the postal code. Location may be approximate or unavailable, so customers must verify the PIN; manual entry remains available. The server validates PIN format. Shipping is calculated from the server-side item subtotal: ₹79 below ₹2,000 and free at/above ₹2,000. Adjust `SHIPPING_FEE` and `FREE_SHIPPING_MINIMUM` in `server.js` to match your actual policy. The prototype does not yet verify serviceability by PIN with a courier.
+Run with `ADMIN_TOKEN` set. Enter that token on `admin.html` to load orders and manage categories. Categories support add, rename, delete (only when empty), drag/drop reorder, and arrow-button reorder. Orders are stored in `data/orders.json`; catalogue and categories are JSON-file-backed prototypes. For real deployments use a database and secure admin authentication.
 
-## Cash on delivery
+## Customer profile
 
-COD orders are saved as confirmed orders with `collect_on_delivery` payment status. This means the order is placed, not paid; collect payment at delivery. Orders can be viewed in `admin.html` using the server-side `ADMIN_TOKEN`. Do not expose this token publicly.
+The profile page saves delivery details, recent order references and pending-checkout cancellation credentials in the current browser's local storage. It is not a registered account or a cross-device order history. Avoid saving information on shared devices. Build authenticated customer accounts before using this as a production profile system.
 
-## Categories and search
+## Prototype limitations
 
-Categories are managed by the authenticated admin API and persisted in `categories.json`. Renaming a category also updates the server catalogue; deleting is blocked while products still use it. Storefront search switches to a horizontal product-result layout with photo, product details and price. Product additions/edits remain browser-local in the current prototype; edit `products.json` to change the authoritative products and checkout prices.
-
-## Prototype limits
-
-- Use a production database, authentication system and persistent backups before launch.
-- Product management in the dashboard is still local-only; `products.json` is the authoritative checkout catalogue.
-- PIN lookup is a convenience, not a courier serviceability check. Location requires explicit permission and is sent to OpenStreetMap's public geocoding service.
-- Add fulfillment workflows, rate limiting, privacy disclosures, HTTPS, and deployment hardening before production.
+- Use a production database with backups, authentication, rate limiting, HTTPS and privacy notices before launch.
+- Product edits in the dashboard remain local-only; `products.json` remains the trusted checkout catalogue.
+- Pending UPI orders are not marked paid unless the provider confirms capture. If payment status is uncertain, check Razorpay dashboard before retrying.
+- Customer cancellation is available only before payment capture; captured transactions require merchant support/refund handling.
